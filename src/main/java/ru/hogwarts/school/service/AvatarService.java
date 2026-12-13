@@ -27,7 +27,7 @@ public class AvatarService {
     @Value("${students.avatar.dir.path}")
     private String avatarsDir;
 
-    Logger logger = LoggerFactory.getLogger(AvatarService.class);
+    private static final Logger logger = LoggerFactory.getLogger(AvatarService.class);
     private final StudentService studentService;
     private final AvatarRepository avatarRepository;
 
