@@ -1,6 +1,8 @@
 package ru.hogwarts.school.service;
 
 import jakarta.transaction.Transactional;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -25,6 +27,7 @@ public class AvatarService {
     @Value("${students.avatar.dir.path}")
     private String avatarsDir;
 
+    private static final Logger logger = LoggerFactory.getLogger(AvatarService.class);
     private final StudentService studentService;
     private final AvatarRepository avatarRepository;
 
@@ -34,10 +37,12 @@ public class AvatarService {
     }
 
     public Avatar findAvatar(long studentId) {
+        logger.info("Was invoked method for get avatar by studentId [{}]", studentId);
         return avatarRepository.findByStudentId(studentId).orElseThrow();
     }
 
     public void uploadAvatar(Long studentId, MultipartFile file) throws IOException {
+        logger.info("Was invoked method for upload avatar by studentId [{}]", studentId);
         // ищем студента
         Student student = studentService.findStudent(studentId);
 
@@ -85,6 +90,7 @@ public class AvatarService {
     }
 
     public Collection<Avatar> findAll(Integer pageNumber, Integer pageSize) {
+        logger.info("Was invoked method for get all avatars");
         PageRequest pageRequest = PageRequest.of(pageNumber - 1, pageSize);
         return avatarRepository.findAll(pageRequest).getContent();
     }
